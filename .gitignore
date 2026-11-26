@@ -1,0 +1,31 @@
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+._*
+
+# Build artifacts and local binaries
+build/*
+!build/Probes/
+build/Probes/*
+!build/Probes/probe
+!build/Probes/monitor
+!build/Probes/vhid-test
+!build/Probes/test-virt
+.stage/
+Apps/
+*.app/
+*.pkg
+*.dmg
+*.zip
+*.o
+*.kext/
+
+# Local caches / downloads
+.cache/
+Downloads/
+
+# Editor / IDE
+*.swp
+.idea/
+.vscode/
