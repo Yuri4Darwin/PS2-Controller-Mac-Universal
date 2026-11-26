@@ -1,21 +1,16 @@
-# PSX/PS2 → USB Adapter on macOS and FreeBSD (experimental)
+# PSX/PS2 → USB Adapter on macOS
 
 Use a cheap **Xtreme X-94393 / XTHEME PSX→USB adapter** with a PlayStation 1/2
-DualShock controller on modern macOS or FreeBSD — entirely in **user space**,
-with **no kernel extension**.
+DualShock controller on modern macOS — entirely in **user space**, with **no
+kernel extension**.
 
 > The adapter identifies itself as `Twin USB Joystick`, VID `0x0810`, PID
 > `0x0001`. This project turns its raw 8-byte HID reports into a standard
 > virtual gamepad that SDL-based applications and emulators can use.
 
-> **FreeBSD support has been added (experimental).** The port is a userspace
-> `libusb20` → `uinput/evdev` bridge under [`freebsd/`](freebsd/), with setup
-> notes in [`README-FREEBSD.md`](README-FREEBSD.md).
->
-> **Platform support: macOS (universal `x86_64` + `arm64`) and FreeBSD
-> (experimental).** The macOS driver path and all locally built tools are
-> universal and support Intel and Apple Silicon. Windows and Linux are not
-> supported.
+> **Platform support: macOS only (universal `x86_64` + `arm64`).** The driver path
+> and all locally built tools are universal and support Intel and Apple Silicon.
+> Windows and Linux are not supported.
 
 ---
 
@@ -66,14 +61,12 @@ require SIP changes and a paid signing identity, so that path was abandoned.
 | macOS `x86_64` (Intel) | ✅ Supported and verified (macOS 26 / Darwin 25) |
 | macOS `arm64` (Apple Silicon) | ✅ Supported through universal OJD/HIDTester binaries |
 | Windows, Linux, other OS | ❌ Not supported |
-| FreeBSD | ⚠️ Experimental userspace driver in [`freebsd/`](freebsd/); see [`README-FREEBSD.md`](README-FREEBSD.md) |
 
 The OJD virtual-device profile, the HIDTester build script, the universal Swift
 probes, the `.pkg` installer, the automatic-startup agent, and the System
-Settings permissions are macOS-specific. FreeBSD uses the separate
-`libusb20` → `uinput/evdev` port. Universal binaries can be checked locally with
-`scripts/check-arch.sh`; an end-to-end input test still requires the physical
-adapter.
+Settings permissions are macOS-specific. Universal binaries can be checked
+locally with `scripts/check-arch.sh`; an end-to-end input test still requires the
+physical adapter.
 
 ---
 
@@ -133,7 +126,6 @@ protocol details.
 ```text
 PS2-Controller-Mac-Universal/
 ├── README.md                     <- this file
-├── README-FREEBSD.md             <- experimental FreeBSD userspace port
 ├── LICENSE                       <- MIT license for the project's own work
 ├── .gitignore                    <- excludes local build output; universal probes are tracked
 ├── docs/
@@ -141,8 +133,6 @@ PS2-Controller-Mac-Universal/
 │   ├── TECHNICAL-REPORT.md       <- hardware, HID protocol, verification status
 │   ├── BUILDING.md               <- universal builds and the local .pkg
 │   └── THIRD-PARTY-NOTICES.md    <- licenses of upstream components
-├── freebsd/
-│   └── ps2uinput.c               <- libusb20 -> uinput/evdev bridge
 ├── scripts/
 │   ├── setup.sh                  <- start OJD, claim, profile, permission panes
 │   ├── start-driver.sh           <- restore service, claim and profile
@@ -240,8 +230,7 @@ expected and **does not affect SDL**, which sees the virtual pad directly.
 ## Limitations and known issues
 
 - **Platforms**: macOS is universal (`x86_64` + `arm64`); the obsolete kext is
-  Intel-only and unsupported. FreeBSD support is experimental via the userspace
-  driver in [`freebsd/`](freebsd/). No support for Windows or Linux.
+  Intel-only and unsupported. No support for Windows or Linux.
 - Universal builds are verified locally with `scripts/check-arch.sh`; the
   physical adapter is still needed for end-to-end input verification.
 - Rumble is documented but **not verified**; it is disabled by default.

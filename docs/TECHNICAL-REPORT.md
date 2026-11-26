@@ -161,7 +161,6 @@ Needs experimental verification; rumble is disabled in the shipped profile.
 | [`docs/QUICK-START.md`](QUICK-START.md) | Installation, permissions, automatic startup |
 | [`docs/BUILDING.md`](BUILDING.md) | Build instructions |
 | [`scripts/`](../scripts/) | Setup, automatic startup, uninstall, universal builds, arch check, packaging |
-| [`freebsd/`](../freebsd/) | Experimental `libusb20` → `uinput/evdev` port |
 | [`config/0810-0001.plist`](../config/0810-0001.plist) | OJD `sdl-compatible` profile |
 | [`src/probe.swift`](../src/probe.swift) | Raw HID report sniffer (IOKit userspace) |
 | [`src/monitor.swift`](../src/monitor.swift) | Human-readable report decoder |
